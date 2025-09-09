@@ -1,0 +1,398 @@
+/* ====================================
+   CSS RESETS & BASE STYLES
+   ==================================== */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-image: url("../images/bg-pattern-top-desktop.svg"),
+    url("../images/bg-pattern-bottom-desktop.svg");
+  background-position: top left, bottom right;
+  background-repeat: no-repeat;
+  background-size: auto, contain;
+  min-height: 100vh;
+  line-height: 1.6;
+  font-family: var(--font-family-body);
+  color: #333;
+  font-size: var(--fs-base);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ====================================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   ==================================== */
+:root {
+  /* Primary Colors */
+  --Very-Dark-Magenta: hsl(300, 43%, 22%);
+  --Soft-Pink: hsl(333, 80%, 67%);
+
+  /* Neutral Colors */
+  --Dark-Grayish-Magenta: hsl(303, 10%, 53%);
+  --Light-Grayish-Magenta: hsl(300, 24%, 96%);
+  --White: hsl(0, 0%, 100%);
+
+  /* Typography */
+  --fs-base: 15px;
+  --font-family-body: "League Spartan", sans-serif;
+  --fs-heading: clamp(2rem, 4vw, 3.5rem);
+  --fw-normal: 400;
+  --fw-bold: 500;
+  --fw-extra-bold: 700;
+}
+
+/* ====================================
+   LAYOUT UTILITIES
+   ==================================== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ====================================
+   SOCIAL PROOF COMPONENT STYLES
+   ==================================== */
+
+/* Header Section (Main Layout Container) */
+.social-proof__header {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2rem;
+  justify-content: space-between;
+}
+
+/* ---- Intro Content Block (Left Side) ---- */
+.social-proof__intro {
+  flex: 1 1 60%;
+}
+
+.social-proof__title {
+  font-size: 3rem;
+  line-height: 1;
+  max-width: 400px;
+  width: 100%;
+  color: var(--Very-Dark-Magenta);
+  margin-bottom: 20px;
+  font-weight: var(--fw-extra-bold);
+}
+
+.social-proof__description {
+  max-width: 360px;
+  font-weight: var(--fw-bold);
+  color: var(--Dark-Grayish-Magenta);
+}
+
+/* ---- Ratings Widget Block (Right Side) ---- */
+.social-proof__ratings {
+  flex: 1 1 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.social-proof__rating {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 15px 20px;
+  background-color: var(--Light-Grayish-Magenta);
+  border-radius: 10px;
+  width: 400px;
+  font-weight: var(--fw-extra-bold);
+  color: var(--Very-Dark-Magenta);
+}
+
+/* Rating Stagger Effect */
+.social-proof__rating:nth-child(2) {
+  margin-left: 2rem;
+}
+
+.social-proof__rating:nth-child(3) {
+  margin-left: 4rem;
+}
+
+/* ---- Testimonials Section ---- */
+.social-proof__testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3.2rem;
+}
+
+.social-proof__testimonial {
+  background-color: var(--Very-Dark-Magenta);
+  color: var(--White);
+  border-radius: 10px;
+  padding: 30px;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-bold);
+  transition: transform 0.3s ease;
+}
+
+.social-proof__testimonial:hover {
+  transform: translateY(-6px);
+}
+
+/* Testimonial Stagger Effect */
+.social-proof__testimonial:nth-child(2) {
+  margin-top: 1rem;
+}
+
+.social-proof__testimonial:nth-child(3) {
+  margin-top: 2rem;
+}
+
+/* User Information Block */
+.social-proof__user {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.social-proof__user-photo {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+.social-proof__user-title {
+  color: var(--Soft-Pink);
+  font-weight: var(--fw-bold);
+}
+
+.social-proof__quote {
+  line-height: 1.4;
+}
+
+/* ====================================
+   FOOTER & UTILITY STYLES
+   ==================================== */
+.attribution {
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: auto;
+  font-size: 13px;
+  font-family: var(--font-family-body);
+  font-weight: var(--fw-bold);
+  color: var(--Very-Dark-Magenta);
+}
+
+.attribution a {
+  color: var(--Soft-Pink);
+  text-decoration: none;
+}
+
+.attribution a:hover {
+  text-decoration: underline;
+}
+
+/* ====================================
+   ACCESSIBILITY STYLES
+   ==================================== */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--Very-Dark-Magenta);
+  outline-offset: 2px;
+}
+
+/* ====================================
+   RESPONSIVE DESIGN - MEDIA QUERIES
+   ==================================== */
+
+/* ---- TABLET RANGE (769px - 900px) ---- */
+@media (min-width: 769px) and (max-width: 900px) {
+  /* Header Layout Adjustments */
+  .social-proof__header {
+    flex-direction: column;
+    text-align: center;
+    gap: 3rem;
+  }
+
+  /* Intro Content Block */
+  .social-proof__intro {
+    flex: none;
+  }
+
+  /* Ratings Section */
+  .social-proof__ratings {
+    align-items: center;
+    width: 100%;
+  }
+
+  /* Remove Rating Stagger */
+  .social-proof__rating:nth-child(2),
+  .social-proof__rating:nth-child(3) {
+    margin-left: 0;
+  }
+
+  /* Testimonials Layout */
+  .social-proof__testimonials {
+    margin-top: 5rem;
+  }
+
+  /* User Info - Vertical Stack */
+  .social-proof__user {
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .social-proof__user-info {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  /* Quote Styling */
+  .social-proof__quote {
+    text-align: center;
+  }
+}
+
+/* ---- MOBILE RANGE (Up to 768px) ---- */
+@media (max-width: 768px) {
+  /* Background Image Change for Mobile */
+  body {
+    background-image: url("../images/bg-pattern-top-mobile.svg"),
+      url("../images/bg-pattern-bottom-mobile.svg");
+    background-position: top left, bottom right;
+    background-repeat: no-repeat;
+    background-size: auto, contain;
+  }
+
+  /* Header Layout - Stack Vertically */
+  .social-proof__header {
+    flex-direction: column;
+    text-align: center;
+    width: 100%;
+  }
+
+  /* Intro Content Block */
+  .social-proof__title {
+    font-size: 2.5rem;
+    line-height: 1;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .social-proof__description {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  /* Ratings Section - Full Width */
+  .social-proof__ratings {
+    width: 100%;
+  }
+
+  .social-proof__rating {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 10px 15px;
+    width: 100%;
+  }
+
+  /* Remove Rating Stagger */
+  .social-proof__rating:nth-child(2),
+  .social-proof__rating:nth-child(3) {
+    margin-left: 0;
+  }
+
+  /* Testimonials - Single Column */
+  .social-proof__testimonials {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+    width: 100%;
+  }
+
+  .social-proof__testimonial {
+    width: 100%;
+  }
+
+  /* Remove Testimonial Stagger */
+  .social-proof__testimonial:nth-child(2),
+  .social-proof__testimonial:nth-child(3) {
+    margin: 0;
+  }
+}
+
+/* ---- SMALL MOBILE RANGE (Up to 375px) ---- */
+@media (max-width: 375px) {
+  /* Container Spacing */
+  .container {
+    padding: 1rem;
+  }
+
+  /* Typography Adjustments */
+  .social-proof__title {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+
+  .social-proof__description {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Layout Spacing */
+  .social-proof__header {
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Rating Cards - Compact */
+  .social-proof__rating {
+    padding: 12px 15px;
+    gap: 0.75rem;
+    font-size: 14px;
+  }
+
+  .social-proof__ratings {
+    gap: 0.75rem;
+  }
+
+  /* Testimonial Cards - Compact */
+  .social-proof__testimonial {
+    padding: 20px;
+    font-size: 14px;
+  }
+
+  .social-proof__testimonials {
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* User Info - Tighter Spacing */
+  .social-proof__user {
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .social-proof__user-photo {
+    width: 35px;
+    height: 35px;
+  }
+
+  /* Quote Adjustments */
+  .social-proof__quote {
+    line-height: 1.3;
+  }
+}
